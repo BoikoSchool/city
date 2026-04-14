@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Урок 1: Події та Герої - Інтерактивний конспект</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+        color: #333;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+      }
+
+      .header h1 {
+        font-size: 2em;
+        margin-bottom: 10px;
+      }
+
+      .header p {
+        font-size: 1.1em;
+        opacity: 0.9;
+      }
+
+      .progress-bar {
+        background: rgba(255, 255, 255, 0.2);
+        height: 8px;
+        margin-top: 20px;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        background: #4ade80;
+        height: 100%;
+        transition: width 0.3s ease;
+      }
+
+      .step-indicator {
+        text-align: center;
+        padding: 15px;
+        background: #f8fafc;
+        font-weight: bold;
+        color: #667eea;
+        font-size: 1.1em;
+      }
+
+      .content {
+        padding: 40px;
+        min-height: 500px;
+      }
+
+      .step {
+        display: none;
+        animation: fadeIn 0.3s ease;
+      }
+
+      .step.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .step h2 {
+        color: #667eea;
+        margin-bottom: 20px;
+        font-size: 1.8em;
+      }
+
+      .step h3 {
+        color: #764ba2;
+        margin-top: 25px;
+        margin-bottom: 15px;
+        font-size: 1.3em;
+      }
+
+      .step p,
+      .step li {
+        line-height: 1.8;
+        margin-bottom: 15px;
+        font-size: 1.05em;
+      }
+
+      .step ul {
+        margin-left: 30px;
+        margin-bottom: 20px;
+      }
+
+      .code-block {
+        background: #1e293b;
+        color: #e2e8f0;
+        padding: 20px;
+        border-radius: 10px;
+        font-family: "Courier New", monospace;
+        font-size: 0.95em;
+        overflow-x: auto;
+        margin: 20px 0;
+        position: relative;
+      }
+
+      .code-block pre {
+        margin: 0;
+        white-space: pre-wrap;
+      }
+
+      .copy-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: #667eea;
+        color: white;
+        border: none;
+        padding: 5px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 0.85em;
+      }
+
+      .copy-btn:hover {
+        background: #5568d3;
+      }
+
+      .output-block {
+        background: #f1f5f9;
+        border-left: 4px solid #4ade80;
+        padding: 15px;
+        border-radius: 5px;
+        font-family: "Courier New", monospace;
+        margin: 20px 0;
+      }
+
+      .info-box {
+        background: #eff6ff;
+        border-left: 4px solid #3b82f6;
+        padding: 15px;
+        margin: 20px 0;
+        border-radius: 5px;
+      }
+
+      .tip-box {
+        background: #f0fdf4;
+        border-left: 4px solid #22c55e;
+        padding: 15px;
+        margin: 20px 0;
+        border-radius: 5px;
+      }
+
+      .warning-box {
+        background: #fef9c3;
+        border-left: 4px solid #eab308;
+        padding: 15px;
+        margin: 20px 0;
+        border-radius: 5px;
+      }
+
+      .navigation {
+        display: flex;
+        justify-content: space-between;
+        padding: 30px 40px;
+        background: #f8fafc;
+        border-top: 2px solid #e2e8f0;
+      }
+
+      .nav-btn {
+        background: #667eea;
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 10px;
+        font-size: 1em;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: bold;
+      }
+
+      .nav-btn:hover:not(:disabled) {
+        background: #5568d3;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      .nav-btn:disabled {
+        background: #cbd5e1;
+        cursor: not-allowed;
+      }
+
+      .emoji-large {
+        font-size: 2em;
+        display: inline-block;
+        margin-right: 10px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+      }
+
+      th,
+      td {
+        padding: 12px;
+        text-align: left;
+        border: 1px solid #e2e8f0;
+      }
+
+      th {
+        background: #667eea;
+        color: white;
+      }
+
+      tr:nth-child(even) {
+        background: #f8fafc;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🏙️ Урок 1: Події та Герої</h1>
+        <p>Гра "Криза в Місті" - Створюємо базу даних</p>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="step-indicator" id="stepIndicator">Крок 1 з 13</div>
+
+      <div class="content" id="content">
+        <!-- Крок 0: Вступ -->
+        <div class="step active" data-step="0">
+          <h2>🎯 Мета уроку</h2>
+          <p>
+            Сьогодні ми навчимося створювати <strong>дані</strong> для нашої гри
+            за допомогою <strong>словників</strong> та <strong>списків</strong>.
+          </p>
+
+          <div class="info-box">
+            <h3>📚 Що таке словник?</h3>
+            <p>
+              <strong>Словник</strong> = це як картотека з інформацією про щось.
+            </p>
+            <p>
+              <strong>Аналогія:</strong> Картка на людину з ім'ям, віком, класом
+            </p>
+          </div>
+
+          <h3>В Python це виглядає так:</h3>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+            <pre>
+student = {
+    "name": "Іван",
+    "age": 13,
+    "grade": 7
+}</pre
+            >
+          </div>
+
+          <div class="tip-box">
+            <strong>💡 Що будемо робити:</strong>
+            <ul>
+              <li>
+                Створимо події в місті (пожежа, пограбування, кіт на дереві)
+              </li>
+              <li>Створимо героїв з різною силою</li>
+              <li>Навчимося виводити дані красиво</li>
+            </ul>
+          </div>
+
+          <p
+            style="
+              margin-top: 30px;
+              font-size: 1.2em;
+              text-align: center;
+              color: #667eea;
+            "
+          >
+            <strong>Натисни "Вперед" щоб почати! 🚀</strong>
+          </p>
+        </div>
+
+        <!-- Крок 1 -->
+        <div class="step" data-step="1">
+          <h2>Крок 1: Створюємо першу подію - "Пожежа"</h2>
+
+          <h3>✍️ Що писати в Colab:</h3>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+            <pre>
+fire = {
+    "name": "🔥 Пожежа в будинку"
+}</pre
+            >
+          </div>
+
+          <h3>💡 Пояснення:</h3>
+          <ul>
+            <li><code>fire</code> = змінна (назва нашої події)</li>
+            <li><code>{ }</code> = фігурні дужки означають "це словник"</li>
+            <li>
+              <code>"name"</code> = <strong>ключ</strong> (назва характеристики)
+            </li>
+            <li>
+              <code>"🔥 Пожежа в будінку"</code> =
+              <strong>значення</strong> (сама інформація)
+            </li>
+          </ul>
+
+          <div class="info-box">
+            <strong>Схема словника:</strong>
+            <div class="code-block">
+              <pre>
+fire = {
+    ключ : значення
+}</pre
+              >
+            </div>
+          </div>
+
+          <h3>✅ Перевір що вийшло:</h3>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+            <pre>print(fire)</pre>
+          </div>
+
+          <h3>📊 Очікуваний результат:</h3>
+          <div class="output-block">{'name': '🔥 Пожежа в будинку'}</div>
+        </div>
+
+        <!-- Крок 2 -->
+        <div class="step" data-step="2">
+          <h2>Крок 2: Додаємо складність події</h2>
+
+          <h3>✍️ Перепиши код і додай нове поле:</h3>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+            <pre>
+fire = {
+    "name": "🔥 Пожежа в будинку",
+    "difficulty": 3
+}</pre
+            >
+          </div>
+
+          <h3>💡 Пояснення:</h3>
+          <ul>
+            <li>
+              <strong>Кома</strong> (<code>,</code>) розділяє різні
+              характеристики
+            </li>
+            <li><code>"difficulty"</code> = складність події (від 1 до 10)</li>
+            <li><code>3</code> = число (БЕЗ лапок, бо це не текст!)</li>
+          </ul>
+
+          <div class="warning-box">
+            <strong>⚠️ Важлива різниця:</strong>
+            <div class="code-block">
+              <pre>
+"3"  ← це ТЕКСТ (в лапках)
+3    ← це ЧИСЛО (без лапок)</pre
+              >
+            </div>
+          </div>
+
+          <h3>✅ Перевір:</h3>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+            <pre>
+print(fire)
+print("Складність:", fire["difficulty"])</pre
+            >
+          </div>
+
+          <h3>📊 Очікуваний результат:</h3>
+          <div class="output-block">
+            {'name': '🔥 Пожежа в будинку', 'difficulty': 3}<br />
+            Складність: 3
+          </div>
+        </div>
+
+        <!-- Крок 3 -->
+        <div class="step" data-step="3">
+          <h2>Крок 3: Додаємо нагороду</h2>
+
+          <h3>✍️ Що писати:</h3>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+            <pre>
+fire = {
+    "name": "🔥 Пожежа в будинку",
+    "difficulty": 3,
+    "reward": 20
+}</pre
+            >
+          </div>
+
+          <h3>💡 Пояснення:</h3>
+          <ul>
+            <li>
+              <code>"reward"</code> = нагорода (скільки популярності отримаємо)
+            </li>
+            <li><code>20</code> = кількість балів</li>
+          </ul>
+
+          <div class="tip-box">
+            <strong>🎉 Тепер наша подія повна!</strong> У ній є:
+            <ul>
+              <li>✅ Назва (що сталося)</li>
+              <li>✅ Складність (наскільки важко)</li>
+              <li>✅ Нагорода (що отримаємо)</li>
+            </ul>
+          </div>
+
+          <h3>✅ Перевір:</h3>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+            <pre>
+print("Подія:", fire["name"])
+print("Складність:", fire["difficulty"])
+print("Нагорода:", fire["reward"])</pre
+            >
+          </div>
+
+          <h3>📊 Очікуваний результат:</h3>
+          <div class="output-block">
+            Подія: 🔥 Пожежа в будинку<br />
+            Складність: 3<br />
+            Нагорода: 20
+          </div>
+        </div>
+
+        <!-- Крок 4 -->
+        <div class="step" data-step="4">
+          <h2>Крок 4: Створюємо другу подію - "Пограбування"</h2>
+
+          <h3>✍️ Додай після створення fire:</h3>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+            <pre>
+robbery = {
+    "name": "💰 Пограбування банку",
+    "difficulty": 5,
+    "reward": 30
+}</pre
+            >
+          </div>
+
+          <h3>💡 Пояснення:</h3>
+          <ul>
+            <li>
+              Це <strong>нова</strong> змінна
+              <code>robbery</code> (пограбування)
+            </li>
+            <li>Структура <strong>така ж</strong> як у <code>fire</code></li>
+            <li>
+              Але значення <strong>інші</strong> (складніше, більша нагорода)
+            </li>
+          </ul>
+
+          <h3>✅ Перевір:</h3>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+            <pre>
+print("Подія 1:", fire["name"])
+print("Подія 2:", robbery["name"])</pre
+            >
+          </div>
+
+          <h3>📊 Очікуваний результат:</h3>
+          <div class="output-block">
+            Подія 1: 🔥 Пожежа в будинку<br />
+            Подія 2: 💰 Пограбування банку
+          </div>
+        </div>
+
+        <!-- Крок 5 -->
+        <div class="step" data-step="5">
+          <h2>Крок 5: Створюємо третю подію - "Кіт на дереві"</h2>
+
+          <h3>✍️ Що писати:</h3>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+            <pre>
+cat = {
+    "name": "🐱 Кіт на дереві",
+    "difficulty": 1,
+    "reward": 10
+}</pre
+            >
+          </div>
+
+          <h3>💡 Пояснення:</h3>
+          <ul>
+            <li>Це <strong>легка</strong> подія (складність 1)</li>
+            <li>Маленька нагорода (10)</li>
+            <li>
+              <strong>Важливо:</strong> назви змінних можуть бути будь-якими
+            </li>
+          </ul>
+
+          <h3>✅ Перевір (всі три події):</h3>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+            <pre>
+print("У нас є 3 події:")
+print("1.", fire["name"])
+print("2.", robbery["name"])
+print("3.", cat["name"])</pre
+            >
+          </div>
+
+          <h3>📊 Очікуваний результат:</h3>
+          <div class="output-block">
+            У нас є 3 події:<br />
+            1. 🔥 Пожежа в будинку<br />
+            2. 💰 Пограбування банку<br />
+            3. 🐱 Кіт на дереві
+          </div>
+        </div>
+
+        <!-- Крок 6 -->
+        <div class="step" data-step="6">
+          <h2>Крок 6: Об'єднуємо події в список</h2>
+
+          <h3>✍️ Додай після створення всіх подій:</h3>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+            <pre>events = [fire, robbery, cat]</pre>
+          </div>
+
+          <h3>💡 Пояснення:</h3>
+          <p><strong>Список</strong> = це як полиця з коробками</p>
+
+          <div class="info-box">
+            <pre>
+events = [📦fire, 📦robbery, 📦cat]
+          ↑       ↑          ↑
+       індекс 0   1          2</pre
+            >
+          </div>
+
+          <ul>
+            <li><code>[ ]</code> = квадратні дужки означають "це список"</li>
+            <li>Всередині - наші події через кому</li>
+            <li>
+              <strong>Порядок важливий!</strong> fire = 0, robbery = 1, cat = 2
+            </li>
+          </ul>
+
+          <h3>✅ Перевір:</h3>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+            <pre>
+print("Кількість подій:", len(events))
+print("Перша подія:", events[0]["name"])
+print("Друга подія:", events[1]["name"])</pre
+            >
+          </div>
+
+          <h3>📊 Очікуваний результат:</h3>
+          <div class="output-block">
+            Кількість подій: 3<br />
+            Перша подія: 🔥 Пожежа в будинку<br />
+            Друга подія: 💰 Пограбування банку
+          </div>
+        </div>
+
+        <!-- Крок 7 -->
+        <div class="step" data-step="7">
+          <h2>Крок 7: Виводимо всі події циклом</h2>
+
+          <h3>✍️ Що писати:</h3>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+            <pre>
+print("📢 ПОДІЇ В МІСТІ:\n")
+
+for event in events:
+    print(f"{event['name']}")
+    print(f"   Складність: {event['difficulty']}")
+    print(f"   Нагорода: +{event['reward']} популярності\n")</pre
+            >
+          </div>
+
+          <h3>💡 Пояснення циклу for:</h3>
+          <div class="info-box">
+            <pre>
+for event in events:
+    ↑      ↑     ↑
+    │      │     └─ звідки беремо (наш список)
+    │      └─────── тимчасова змінна (одна подія)
+    └──────────── ключове слово</pre
+            >
+          </div>
+
+          <p><strong>Що відбувається:</strong></p>
+          <ol>
+            <li>Бере першу подію (fire) → кладе в змінну <code>event</code></li>
+            <li>Виконує код всередині (print)</li>
+            <li>Бере другу подію (robbery) → кладе в <code>event</code></li>
+            <li>Виконує код</li>
+            <li>І так далі для всіх подій</li>
+          </ol>
+
+          <div class="tip-box">
+            <strong>F-рядки</strong> (<code>f"..."</code>) = зручний спосіб
+            вставити змінні в текст:<br />
+            <code>f"{event['name']}"</code> вставляє назву події
+          </div>
+
+          <h3>📊 Очікуваний результат:</h3>
+          <div class="output-block">
+            📢 ПОДІЇ В МІСТІ:<br /><br />
+            🔥 Пожежа в будинку<br />
+            &nbsp;&nbsp;&nbsp;Складність: 3<br />
+            &nbsp;&nbsp;&nbsp;Нагорода: +20 популярності<br /><br />
+            💰 Пограбування банку<br />
+            &nbsp;&nbsp;&nbsp;Складність: 5<br />
+            &nbsp;&nbsp;&nbsp;Нагорода: +30 популярності<br /><br />
+            🐱 Кіт на дереві<br />
+            &nbsp;&nbsp;&nbsp;Складність: 1<br />
+            &nbsp;&nbsp;&nbsp;Нагорода: +10 популярності
+          </div>
+        </div>
+
+        <!-- Крок 8 -->
+        <div class="step" data-step="8">
+          <h2>Крок 8: Створюємо першого героя</h2>
+
+          <h3>✍️ Що писати:</h3>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+            <pre>
+hero1 = {
+    "name": "Залізна Людина",
+    "power": 6,
+    "emoji": "🦾"
+}</pre
+            >
+          </div>
+
+          <h3>💡 Пояснення:</h3>
+          <p>
+            <strong>Герой</strong> = теж словник, але з
+            <strong>іншими</strong> характеристиками:
+          </p>
+          <ul>
+            <li><code>name</code> = ім'я героя</li>
+            <li><code>power</code> = сила (від 1 до 10)</li>
+            <li><code>emoji</code> = емодзі для красивого виводу</li>
+          </ul>
+
+          <h3>✅ Перевір:</h3>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+            <pre>
+print(f"{hero1['emoji']} {hero1['name']} - Сила: {hero1['power']}")</pre
+            >
+          </div>
+
+          <h3>📊 Очікуваний результат:</h3>
+          <div class="output-block">🦾 Залізна Людина - Сила: 6</div>
+        </div>
+
+        <!-- Крок 9 -->
+        <div class="step" data-step="9">
+          <h2>Крок 9: Створюємо ще двох героїв</h2>
+
+          <h3>✍️ Що писати:</h3>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+            <pre>
+hero2 = {
+    "name": "Людина-Павук",
+    "power": 4,
+    "emoji": "🕷️"
+}
+
+hero3 = {
+    "name": "Чорна Вдова",
+    "power": 3,
+    "emoji": "🕵️"
+}</pre
+            >
+          </div>
+
+          <h3>💡 Пояснення:</h3>
+          <ul>
+            <li>Створюємо <strong>такі ж</strong> словники</li>
+            <li>Але з <strong>різними</strong> даними</li>
+            <li>Кожен герой має <strong>свою силу</strong></li>
+          </ul>
+
+          <h3>✅ Перевір:</h3>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+            <pre>
+print(hero1["name"], "- сила:", hero1["power"])
+print(hero2["name"], "- сила:", hero2["power"])
+print(hero3["name"], "- сила:", hero3["power"])</pre
+            >
+          </div>
+
+          <h3>📊 Очікуваний результат:</h3>
+          <div class="output-block">
+            Залізна Людина - сила: 6<br />
+            Людина-Павук - сила: 4<br />
+            Чорна Вдова - сила: 3
+          </div>
+        </div>
+
+        <!-- Крок 10 -->
+        <div class="step" data-step="10">
+          <h2>Крок 10: Створюємо список героїв</h2>
+
+          <h3>✍️ Що писати:</h3>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+            <pre>heroes = [hero1, hero2, hero3]</pre>
+          </div>
+
+          <h3>💡 Пояснення:</h3>
+          <ul>
+            <li><strong>Так само</strong> як з подіями!</li>
+            <li>Список <code>heroes</code> містить всіх наших героїв</li>
+            <li>Тепер можемо працювати з ними циклом</li>
+          </ul>
+
+          <h3>✅ Перевір:</h3>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+            <pre>
+print("Кількість героїв:", len(heroes))
+print("Найсильніший:", heroes[0]["name"])</pre
+            >
+          </div>
+
+          <h3>📊 Очікуваний результат:</h3>
+          <div class="output-block">
+            Кількість героїв: 3<br />
+            Найсильніший: Залізна Людина
+          </div>
+        </div>
+
+        <!-- Крок 11 -->
+        <div class="step" data-step="11">
+          <h2>Крок 11: Виводимо всіх героїв</h2>
+
+          <h3>✍️ Що писати:</h3>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+            <pre>
+print("🦸 ДОСТУПНІ ГЕРОЇ:\n")
+
+for hero in heroes:
+    print(f"{hero['emoji']} {hero['name']} - Сила: {hero['power']}")</pre
+            >
+          </div>
+
+          <h3>💡 Пояснення:</h3>
+          <ul>
+            <li>
+              Цикл <code>for</code> проходить по <strong>кожному</strong> герою
+            </li>
+            <li>
+              Змінна <code>hero</code> по черзі = hero1, потім hero2, потім
+              hero3
+            </li>
+            <li>Виводимо красиво з емодзі</li>
+          </ul>
+
+          <h3>📊 Очікуваний результат:</h3>
+          <div class="output-block">
+            🦸 ДОСТУПНІ ГЕРОЇ:<br /><br />
+            🦾 Залізна Людина - Сила: 6<br />
+            🕷️ Людина-Павук - Сила: 4<br />
+            🕵️ Чорна Вдова - Сила: 3
+          </div>
+        </div>
+
+        <!-- Крок 12: Завдання -->
+        <div class="step" data-step="12">
+          <h2>🎯 Завдання для самостійної роботи</h2>
+
+          <div class="tip-box">
+            <h3>Завдання 1: Додай нову подію</h3>
+            <p>Створи подію <strong>"Вторгнення інопланетян"</strong>:</p>
+            <ul>
+              <li>Складність: 7</li>
+              <li>Нагорода: 50</li>
+              <li>Емодзі: 👽</li>
+            </ul>
+            <p>
+              <strong>Підказка:</strong> Створи словник <code>invasion</code> і
+              додай його в список <code>events</code>
+            </p>
+          </div>
+
+          <div class="tip-box">
+            <h3>Завдання 2: Додай нового героя</h3>
+            <p>Створи героя <strong>"Халк"</strong>:</p>
+            <ul>
+              <li>Сила: 8</li>
+              <li>Емодзі: 💚</li>
+            </ul>
+            <p>
+              <strong>Підказка:</strong> Створи <code>hero4</code> і додай в
+              список <code>heroes</code>
+            </p>
+          </div>
+
+          <div class="tip-box">
+            <h3>Завдання 3: Виведи тільки важкі події</h3>
+            <p>Виведи події зі складністю >= 5</p>
+            <div class="code-block">
+              <pre>
+for event in events:
+    if event['difficulty'] >= 5:
+        print(event['name'])</pre
+              >
+            </div>
+          </div>
+
+          <h3 style="margin-top: 40px">✅ Що ми навчилися:</h3>
+          <table>
+            <tr>
+              <th>Тема</th>
+              <th>Що вивчили</th>
+            </tr>
+            <tr>
+              <td>Словники</td>
+              <td>Створювати { } з ключами та значеннями</td>
+            </tr>
+            <tr>
+              <td>Списки</td>
+              <td>Створювати [ ] та працювати з індексами</td>
+            </tr>
+            <tr>
+              <td>Цикл for</td>
+              <td>Проходити по всіх елементах списку</td>
+            </tr>
+            <tr>
+              <td>F-рядки</td>
+              <td>Вставляти змінні в текст f"{...}"</td>
+            </tr>
+          </table>
+
+          <div
+            style="
+              text-align: center;
+              margin-top: 40px;
+              padding: 30px;
+              background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+              color: white;
+              border-radius: 10px;
+            "
+          >
+            <h2 style="color: white">🚀 Вітаю!</h2>
+            <p style="font-size: 1.2em">Ти завершив Урок 1!</p>
+            <p>
+              На наступному уроці ми навчимося вибирати випадкову подію за
+              допомогою <code>random</code>!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeStep(-1)">
+          ← Назад
+        </button>
+        <button class="nav-btn" id="nextBtn" onclick="changeStep(1)">
+          Вперед →
+        </button>
+      </div>
+    </div>
+
+    <script>
+      let currentStep = 0;
+      const totalSteps = 13; // 0-12
+
+      function updateStep() {
+        //Ховаємо всі кроки
+        document.querySelectorAll(".step").forEach((step) => {
+          step.classList.remove("active");
+        });
+
+        // Показуємо поточний крок
+        document
+          .querySelector(`[data-step="${currentStep}"]`)
+          .classList.add("active");
+
+        // Оновлюємо індикатор
+        document.getElementById("stepIndicator").textContent =
+          currentStep === 0
+            ? "Вступ"
+            : `Крок ${currentStep} з ${totalSteps - 1}`;
+
+        // Оновлюємо прогрес
+        const progress = (currentStep / (totalSteps - 1)) * 100;
+        document.getElementById("progressFill").style.width = progress + "%";
+
+        // Керуємо кнопками
+        document.getElementById("prevBtn").disabled = currentStep === 0;
+        document.getElementById("nextBtn").disabled =
+          currentStep === totalSteps - 1;
+
+        // Прокрутка вгору
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function changeStep(direction) {
+        currentStep += direction;
+        if (currentStep < 0) currentStep = 0;
+        if (currentStep >= totalSteps) currentStep = totalSteps - 1;
+        updateStep();
+      }
+
+      function copyCode(button) {
+        const codeBlock = button.nextElementSibling;
+        const code = codeBlock.textContent;
+
+        navigator.clipboard.writeText(code).then(() => {
+          const originalText = button.textContent;
+          button.textContent = "✓ Скопійовано!";
+          button.style.background = "#22c55e";
+
+          setTimeout(() => {
+            button.textContent = originalText;
+            button.style.background = "#667eea";
+          }, 2000);
+        });
+      }
+
+      // Клавіатурна навігація
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") changeStep(-1);
+        if (e.key === "ArrowRight") changeStep(1);
+      });
+
+      // Ініціалізація
+      updateStep();
+    </script>
+  </body>
+</html>
